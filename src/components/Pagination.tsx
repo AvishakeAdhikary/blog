@@ -13,7 +13,7 @@ export function Pagination({
   const prev = currentPage > 1 ? `${baseHref}?page=${currentPage - 1}` : null;
   const next = currentPage < totalPages ? `${baseHref}?page=${currentPage + 1}` : null;
   return (
-    <nav className="flex items-center justify-between mt-8 text-sm" aria-label="pagination">
+    <nav className="mt-8 flex items-center justify-between text-sm" aria-label="pagination">
       {prev ? (
         <Link href={prev} className="hover:text-accent transition-colors">
           &lt;- prev

@@ -10,19 +10,12 @@ export function Comments({ slug }: { slug: string }) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
-  if (!giscusEnabled()) {
-    return (
-      <div className="border border-border rounded p-4 text-sm text-muted">
-        Comments are powered by Giscus. Set the NEXT_PUBLIC_GISCUS_* env vars to enable.
-      </div>
-    );
-  }
-  if (!mounted) return null;
+  if (!giscusEnabled() || !mounted) return null;
 
   return (
     <div className="mt-4">
       <Giscus
-        repo={giscus.repo as `${string}/${string}`}
+        repo={giscus.repo}
         repoId={giscus.repoId}
         category={giscus.category}
         categoryId={giscus.categoryId}

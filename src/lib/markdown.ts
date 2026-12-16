@@ -14,6 +14,7 @@ import { visit } from 'unist-util-visit';
 import { basePath } from './site';
 import { remarkMermaid } from './remark-mermaid';
 import { rehypeVideoEmbed } from './rehype-video-embed';
+import { rehypeMathmlVariants } from './rehype-mathml-variants';
 import type { TocEntry } from './types';
 
 interface RenderOptions {
@@ -93,6 +94,7 @@ export async function renderMarkdown(
       properties: { className: ['anchor'] }
     })
     .use(rehypeKatex)
+    .use(rehypeMathmlVariants)
     .use(rehypePrettyCode, {
       theme: { dark: 'github-dark-dimmed', light: 'github-light' },
       keepBackground: false,

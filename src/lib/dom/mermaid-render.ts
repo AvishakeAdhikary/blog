@@ -188,7 +188,9 @@ export function enhanceMermaidDiagrams(root: HTMLElement): () => void {
   const chromes: Chrome[] = [];
   let observer: MutationObserver | null = null;
 
-  (async () => {
+  // Mermaid is the heaviest thing a post can load (the library chunk plus one layout task
+  // per diagram), so it starts only when a diagram comes within ~800px of the viewport.
+  const start = async () => {
     const mod = await import('mermaid');
     if (disposed) return;
     const mermaid = mod.default;
@@ -232,10 +234,21 @@ export function enhanceMermaidDiagrams(root: HTMLElement): () => void {
       attributes: true,
       attributeFilter: ['data-theme']
     });
-  })();
+  };
+
+  const near = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      near.disconnect();
+      void start();
+    },
+    { rootMargin: '800px 0px' }
+  );
+  for (const el of diagrams) near.observe(el);
 
   return () => {
     disposed = true;
+    near.disconnect();
     observer?.disconnect();
     for (const chrome of chromes) {
       if (document.fullscreenElement === chrome.root) void document.exitFullscreen();

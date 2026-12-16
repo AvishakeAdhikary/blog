@@ -44,3 +44,31 @@ next-env.d.ts.bak
 # prisma
 prisma/*.db
 prisma/*.db-journal
+
+# tests
+tests/test-results/
+tests/playwright-report/
+# approved public knowledge, fetched at build time (never committed)
+/content/knowledge/
+
+# shared-ignores:start
+# Shared ignores, the same in every repository. Canonical copy:
+# design-language/templates/gitignore.base (synced between these markers; never edit a copy).
+# The repository's own rules (build output, fetched knowledge) stay outside the markers.
+node_modules/
+.cache/
+coverage/
+test-results/
+playwright-report/
+blob-report/
+.playwright-mcp/
+*.log
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.dev.vars
+.wrangler/
+.DS_Store
+Thumbs.db
+# shared-ignores:end

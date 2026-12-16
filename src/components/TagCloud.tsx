@@ -14,7 +14,7 @@ export function TagCloud({ tags }: { tags: Tag[] }) {
         <li key={t.slug}>
           <Link
             href={`/tags/${t.slug}/`}
-            className="border border-border hover:border-accent hover:text-accent px-2 py-1 rounded text-sm transition-colors inline-flex items-center gap-2"
+            className="border-border hover:border-accent hover:text-accent inline-flex items-center gap-2 rounded border px-2 py-1 text-sm transition-colors"
           >
             <span>#{t.tag}</span>
             <span className="text-muted text-xs">{t.count}</span>

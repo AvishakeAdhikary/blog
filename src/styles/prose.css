@@ -5,7 +5,7 @@
 }
 
 .prose a {
-  color: var(--accent);
+  color: var(--ink-accent);
   text-decoration: none;
   border-bottom: 1px solid transparent;
   transition:
@@ -14,8 +14,8 @@
 }
 
 .prose a:hover {
-  border-bottom-color: var(--accent);
-  color: var(--accent-hover);
+  border-bottom-color: var(--ink-accent);
+  color: var(--ink-accent-hover);
 }
 
 .prose h1,
@@ -67,9 +67,9 @@
 }
 
 .prose blockquote {
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--ink-accent);
   padding-left: 1rem;
-  color: var(--muted);
+  color: var(--ink-muted);
   font-style: normal;
   margin-left: 0;
 }
@@ -92,7 +92,7 @@
 
 .prose ul li::marker,
 .prose ol li::marker {
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .prose table {
@@ -126,7 +126,7 @@
 
 .prose [data-rehype-pretty-code-figure] figcaption {
   font-size: 0.85rem;
-  color: var(--muted);
+  color: var(--ink-muted);
   margin-bottom: 0.5rem;
 }
 
@@ -136,7 +136,7 @@
 
 .prose [data-highlighted-line] {
   background: rgba(255, 45, 45, 0.08);
-  border-left: 2px solid var(--accent);
+  border-left: 2px solid var(--ink-accent);
 }
 
 .prose .copy-code-btn {
@@ -144,7 +144,7 @@
   top: 0.5rem;
   right: 0.5rem;
   background: var(--bg);
-  color: var(--muted);
+  color: var(--ink-muted);
   border: 1px solid var(--border);
   border-radius: 4px;
   padding: 0.15rem 0.5rem;
@@ -162,20 +162,20 @@
 }
 
 .prose .copy-code-btn:hover {
-  color: var(--accent);
-  border-color: var(--accent);
+  color: var(--ink-accent);
+  border-color: var(--ink-accent);
 }
 
 .prose .copy-code-btn.copied {
-  color: var(--accent);
-  border-color: var(--accent);
+  color: var(--ink-accent);
+  border-color: var(--ink-accent);
 }
 
 /* ── Text-to-speech ──────────────────────────────────────── */
 
 .tts-active-section {
   background: rgba(255, 45, 45, 0.08);
-  border-left: 2px solid var(--accent);
+  border-left: 2px solid var(--ink-accent);
   padding-left: 0.75rem;
   margin-left: -0.75rem;
   border-radius: 0 4px 4px 0;
@@ -192,7 +192,7 @@
   justify-content: center;
   margin-left: 0.5rem;
   background: transparent;
-  color: var(--muted);
+  color: var(--ink-muted);
   border: 1px solid transparent;
   border-radius: 4px;
   font-size: 0.75em;
@@ -215,7 +215,7 @@
 }
 
 .tts-speak-btn:hover {
-  color: var(--accent);
+  color: var(--ink-accent);
   border-color: var(--border);
 }
 
@@ -266,12 +266,12 @@
 }
 
 .tts-toolbar-btn:hover:not(:disabled) {
-  color: var(--accent);
-  border-color: var(--accent);
+  color: var(--ink-accent);
+  border-color: var(--ink-accent);
 }
 
 .tts-toolbar-btn:disabled {
-  color: var(--muted);
+  color: var(--ink-muted);
   cursor: not-allowed;
   opacity: 0.5;
 }
@@ -321,11 +321,11 @@
 }
 
 .tts-jump-menu button.active {
-  color: var(--accent);
+  color: var(--ink-accent);
 }
 
 .tts-now-playing {
-  color: var(--muted);
+  color: var(--ink-muted);
   font-size: 0.75rem;
   padding: 0 0.4rem 0 0.2rem;
   flex: 1 1 auto;
@@ -385,7 +385,7 @@
 
 .mermaid-toolbar-btn {
   background: transparent;
-  color: var(--muted);
+  color: var(--ink-muted);
   border: 1px solid var(--border);
   border-radius: 4px;
   min-width: 1.75rem;
@@ -400,8 +400,8 @@
 }
 
 .mermaid-toolbar-btn:hover:not(:disabled) {
-  color: var(--accent);
-  border-color: var(--accent);
+  color: var(--ink-accent);
+  border-color: var(--ink-accent);
 }
 
 .mermaid-toolbar-btn:disabled {
@@ -410,12 +410,12 @@
 }
 
 .mermaid-toolbar-btn.active {
-  color: var(--accent);
-  border-color: var(--accent);
+  color: var(--ink-accent);
+  border-color: var(--ink-accent);
 }
 
 .mermaid-zoom-level {
-  color: var(--muted);
+  color: var(--ink-muted);
   font-size: 0.75rem;
   min-width: 3ch;
   text-align: center;
@@ -455,7 +455,7 @@
   border: none;
   border-radius: 0;
   background: transparent;
-  color: var(--muted);
+  color: var(--ink-muted);
   font-size: 0.85rem;
   white-space: pre-wrap;
 }
@@ -509,7 +509,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--accent);
+  background: var(--ink-accent);
   color: #fff;
   border-radius: 50%;
   font-size: 1.1rem;
@@ -520,7 +520,7 @@
 }
 
 .video-embed__play:hover .video-embed__play-icon {
-  background: var(--accent-hover);
+  background: var(--ink-accent-hover);
   transform: translate(-50%, -50%) scale(1.08);
 }
 
@@ -534,6 +534,6 @@
 .video-embed__caption {
   margin: 0.5rem 0 0;
   font-size: 0.85rem;
-  color: var(--muted);
+  color: var(--ink-muted);
   text-align: center;
 }

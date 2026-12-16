@@ -19,13 +19,13 @@ export function Nav() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname() ?? '/';
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-bg/85 backdrop-blur">
+    <header className="border-border bg-bg/85 sticky top-0 z-30 border-b backdrop-blur">
       <Container size="lg">
         <div className="flex items-center justify-between py-3">
           <Link href="/" className="text-lg font-bold tracking-tight">
             mono<span className="text-accent">log</span>
           </Link>
-          <nav className="hidden md:flex items-center gap-6 text-sm">
+          <nav className="hidden items-center gap-6 text-sm md:flex">
             {siteConfig.navLinks.map((link) => {
               const active = isActive(pathname, link.href);
               return (
@@ -34,9 +34,7 @@ export function Nav() {
                   href={link.href}
                   aria-current={active ? 'page' : undefined}
                   className={
-                    active
-                      ? 'text-accent transition-colors'
-                      : 'hover:text-accent transition-colors'
+                    active ? 'text-accent transition-colors' : 'hover:text-accent transition-colors'
                   }
                 >
                   {link.label}

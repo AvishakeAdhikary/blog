@@ -2,7 +2,16 @@ import nextCoreWebVitals from 'eslint-config-next/core-web-vitals';
 
 const eslintConfig = [
   {
-    ignores: ['.next/**', 'out/**', 'node_modules/**', 'public/**', 'next-env.d.ts']
+    // tests/*.d.mts: declarations copied from design-language (tsc checks them).
+    ignores: [
+      '.next/**',
+      'out/**',
+      'node_modules/**',
+      'public/**',
+      'next-env.d.ts',
+      'tests/*.d.mts',
+      'tests/test-results/**'
+    ]
   },
   ...nextCoreWebVitals,
   {

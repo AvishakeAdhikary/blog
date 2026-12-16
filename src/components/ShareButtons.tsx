@@ -18,13 +18,13 @@ export function ShareButtons({ title, url }: { title: string; url: string }) {
   };
 
   return (
-    <div className="flex items-center gap-2 text-xs flex-wrap">
+    <div className="flex flex-wrap items-center gap-2 text-xs">
       <span className="text-muted">share:</span>
       <a
         href={`https://twitter.com/intent/tweet?text=${encTitle}&url=${encUrl}`}
         target="_blank"
         rel="noreferrer"
-        className="border border-border hover:border-accent hover:text-accent rounded px-2 py-0.5 transition-colors"
+        className="border-border hover:border-accent hover:text-accent rounded border px-2 py-0.5 transition-colors"
       >
         twitter
       </a>
@@ -32,7 +32,7 @@ export function ShareButtons({ title, url }: { title: string; url: string }) {
         href={`https://www.linkedin.com/sharing/share-offsite/?url=${encUrl}`}
         target="_blank"
         rel="noreferrer"
-        className="border border-border hover:border-accent hover:text-accent rounded px-2 py-0.5 transition-colors"
+        className="border-border hover:border-accent hover:text-accent rounded border px-2 py-0.5 transition-colors"
       >
         linkedin
       </a>
@@ -40,14 +40,14 @@ export function ShareButtons({ title, url }: { title: string; url: string }) {
         href={`https://news.ycombinator.com/submitlink?u=${encUrl}&t=${encTitle}`}
         target="_blank"
         rel="noreferrer"
-        className="border border-border hover:border-accent hover:text-accent rounded px-2 py-0.5 transition-colors"
+        className="border-border hover:border-accent hover:text-accent rounded border px-2 py-0.5 transition-colors"
       >
         hn
       </a>
       <button
         type="button"
         onClick={copy}
-        className="border border-border hover:border-accent hover:text-accent rounded px-2 py-0.5 transition-colors"
+        className="border-border hover:border-accent hover:text-accent rounded border px-2 py-0.5 transition-colors"
       >
         {copied ? 'copied' : 'copy link'}
       </button>

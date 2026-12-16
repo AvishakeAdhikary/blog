@@ -28,40 +28,40 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/60 flex items-start justify-center pt-20"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 pt-20"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
     >
       <div
-        className="w-full max-w-xl bg-bg border border-border rounded shadow-xl mx-4"
+        className="bg-bg border-border mx-4 w-full max-w-xl rounded border shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="border-b border-border p-3">
+        <div className="border-border border-b p-3">
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="search posts..."
-            className="w-full bg-transparent text-fg outline-none placeholder:text-muted"
+            className="text-fg placeholder:text-muted w-full bg-transparent outline-none"
           />
         </div>
         <div className="max-h-80 overflow-y-auto">
           {results.length === 0 ? (
-            <div className="p-4 text-sm text-muted">No results.</div>
+            <div className="text-muted p-4 text-sm">No results.</div>
           ) : (
             <ul>
               {results.map((r) => (
-                <li key={r.slug} className="border-b border-border last:border-b-0">
+                <li key={r.slug} className="border-border border-b last:border-b-0">
                   <Link
                     href={`/posts/${r.slug}/`}
                     onClick={onClose}
-                    className="block p-3 hover:bg-code-bg transition-colors"
+                    className="hover:bg-code-bg block p-3 transition-colors"
                   >
                     <div className="font-medium">{r.title}</div>
                     {r.description && (
-                      <div className="text-xs text-muted mt-1 line-clamp-2">{r.description}</div>
+                      <div className="text-muted mt-1 line-clamp-2 text-xs">{r.description}</div>
                     )}
                   </Link>
                 </li>
@@ -69,9 +69,11 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
             </ul>
           )}
         </div>
-        <div className="border-t border-border p-2 text-xs text-muted flex items-center justify-between">
+        <div className="border-border text-muted flex items-center justify-between border-t p-2 text-xs">
           <span>esc to close</span>
-          <span>{results.length} result{results.length === 1 ? '' : 's'}</span>
+          <span>
+            {results.length} result{results.length === 1 ? '' : 's'}
+          </span>
         </div>
       </div>
     </div>

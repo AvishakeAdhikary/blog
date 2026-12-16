@@ -6,17 +6,18 @@ import { renderMarkdown } from '@/lib/markdown';
 import { Container } from '@/components/Container';
 import { MarkdownContent } from '@/components/MarkdownContent';
 import { TTSControls } from '@/components/TTSControls';
+import { aboutDescription, authorIntro } from '@/lib/about';
+import { siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'about',
-  description:
-    'About Avishake Adhikary — machine learning engineer building LLMs, diffusion models, and multimodal systems from scratch.'
+  description: aboutDescription(siteConfig)
 };
 
 export default async function AboutPage() {
   const raw = await fs.readFile(ABOUT_FILE, 'utf8');
   const parsed = matter(raw);
-  const { html } = await renderMarkdown(parsed.content);
+  const { html } = await renderMarkdown(`${authorIntro(siteConfig)}\n\n${parsed.content}`);
   const title = (parsed.data as { title?: string }).title || 'about';
   const updated = (parsed.data as { updated?: string }).updated;
   return (

@@ -32,17 +32,14 @@ export function TableOfContents({ toc }: { toc: TocEntry[] }) {
 
   return (
     <nav aria-label="table of contents" className="text-sm">
-      <div className="text-muted uppercase text-xs tracking-wider mb-3">on this page</div>
+      <div className="text-muted mb-3 text-xs tracking-wider uppercase">on this page</div>
       <ul className="space-y-1">
         {toc.map((entry) => (
-          <li
-            key={entry.id}
-            style={{ paddingLeft: `${(entry.depth - 2) * 0.75}rem` }}
-          >
+          <li key={entry.id} style={{ paddingLeft: `${(entry.depth - 2) * 0.75}rem` }}>
             <a
               href={`#${entry.id}`}
               className={clsx(
-                'block py-0.5 hover:text-accent transition-colors',
+                'hover:text-accent block py-0.5 transition-colors',
                 activeId === entry.id ? 'text-accent' : 'text-muted'
               )}
             >

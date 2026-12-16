@@ -23,11 +23,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function TagPage({
-  params
-}: {
-  params: Promise<{ tag: string }>;
-}) {
+export default async function TagPage({ params }: { params: Promise<{ tag: string }> }) {
   const { tag } = await params;
   const tags = await getAllTags();
   const found = tags.find((t) => t.slug === tag);
@@ -37,8 +33,8 @@ export default async function TagPage({
     <Container size="lg">
       <section className="py-10">
         <p className="text-muted text-xs">tag</p>
-        <h1 className="text-3xl sm:text-4xl font-bold mb-6">#{found.tag}</h1>
-        <p className="text-muted text-sm mb-6">
+        <h1 className="mb-6 text-3xl font-bold sm:text-4xl">#{found.tag}</h1>
+        <p className="text-muted mb-6 text-sm">
           {posts.length} post{posts.length === 1 ? '' : 's'}.
         </p>
         <StaticPostList posts={posts} />

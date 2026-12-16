@@ -3,10 +3,10 @@ interface Props {
   className?: string;
 }
 
-export function Spotlight({ fill = 'var(--accent)', className = '' }: Props) {
+export function Spotlight({ fill = 'var(--ink-accent)', className = '' }: Props) {
   return (
     <svg
-      className={`pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 w-[120%] max-w-none opacity-0 animate-spotlight ${className}`}
+      className={`animate-spotlight pointer-events-none absolute top-0 left-1/2 w-[120%] max-w-none -translate-x-1/2 opacity-0 ${className}`}
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 1440 560"
       fill="none"
@@ -22,14 +22,7 @@ export function Spotlight({ fill = 'var(--accent)', className = '' }: Props) {
           <stop offset="100%" stopColor={fill} stopOpacity="0" />
         </radialGradient>
       </defs>
-      <ellipse
-        cx="720"
-        cy="0"
-        rx="800"
-        ry="400"
-        fill="url(#grad-spot)"
-        filter="url(#blur-spot)"
-      />
+      <ellipse cx="720" cy="0" rx="800" ry="400" fill="url(#grad-spot)" filter="url(#blur-spot)" />
     </svg>
   );
 }

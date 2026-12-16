@@ -1,0 +1,17 @@
+{
+  "node": 24,
+  "deploy_workflow": "deploy.yml",
+  "pins": {
+    "eslint": { "major": 9, "reason": "eslint-config-next's react, import and jsx-a11y plugins declare ESLint 9 as their peer" },
+    "typescript": { "major": 6, "reason": "typescript-eslint does not support TypeScript 7 yet" },
+    "@types/node": { "major": 24, "reason": "matches the Node 24 runtime in CI" }
+  },
+  "gates": [
+    "npm run lint",
+    "npm run typecheck",
+    "npm run test:unit",
+    "npm run build",
+    "npx playwright install --with-deps chromium firefox webkit",
+    "npm test"
+  ]
+}

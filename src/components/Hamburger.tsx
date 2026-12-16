@@ -7,11 +7,11 @@ export function Hamburger({ open, onClick }: { open: boolean; onClick: () => voi
       onClick={onClick}
       aria-label={open ? 'close menu' : 'open menu'}
       aria-expanded={open}
-      className="flex flex-col gap-1 border border-border hover:border-accent px-2 py-1 rounded transition-colors md:hidden"
+      className="border-border hover:border-accent flex flex-col gap-1 rounded border px-2 py-1 transition-colors md:hidden"
     >
-      <span className="block w-4 h-px bg-fg" />
-      <span className="block w-4 h-px bg-fg" />
-      <span className="block w-4 h-px bg-fg" />
+      <span className="bg-fg block h-px w-4" />
+      <span className="bg-fg block h-px w-4" />
+      <span className="bg-fg block h-px w-4" />
     </button>
   );
 }

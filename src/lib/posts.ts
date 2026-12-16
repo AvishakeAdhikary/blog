@@ -85,14 +85,16 @@ export const getAllPostSummaries = cache(async (): Promise<PostSummary[]> => {
   return summaries.sort((a, b) => compareDateDesc(a.date, b.date));
 });
 
-export const getAllTags = cache(async (): Promise<{ tag: string; slug: string; count: number }[]> => {
-  const summaries = await getAllPostSummaries();
-  const map = new Map<string, number>();
-  for (const s of summaries) for (const t of s.tags) map.set(t, (map.get(t) ?? 0) + 1);
-  return Array.from(map.entries())
-    .map(([tag, count]) => ({ tag, slug: slugify(tag), count }))
-    .sort((a, b) => a.tag.localeCompare(b.tag));
-});
+export const getAllTags = cache(
+  async (): Promise<{ tag: string; slug: string; count: number }[]> => {
+    const summaries = await getAllPostSummaries();
+    const map = new Map<string, number>();
+    for (const s of summaries) for (const t of s.tags) map.set(t, (map.get(t) ?? 0) + 1);
+    return Array.from(map.entries())
+      .map(([tag, count]) => ({ tag, slug: slugify(tag), count }))
+      .sort((a, b) => a.tag.localeCompare(b.tag));
+  }
+);
 
 export const getPostsByTag = cache(async (tagSlug: string): Promise<PostSummary[]> => {
   const summaries = await getAllPostSummaries();

@@ -1,3 +1,11 @@
+# Check, build, test, then deploy the static export to GitHub Pages.
+#
+#   build   lint (zero warnings), types, unit tests, npm audit (zero findings), static
+#           export (fails without the GISCUS_CATEGORY_ID repository variable), then
+#           Playwright: every exported route in Chromium, Firefox and WebKit at 390 and
+#           1440 px (status 200, silent console, no failed requests, no horizontal
+#           overflow), Mermaid and math features, and the low-spec budget (CPU 4x slower)
+#   deploy  only when every gate is green
 name: Deploy to GitHub Pages
 
 on:
@@ -7,8 +15,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: 'pages'
@@ -17,50 +23,50 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+      NEXT_PUBLIC_SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+      NEXT_PUBLIC_GISCUS_CATEGORY_ID: ${{ vars.GISCUS_CATEGORY_ID }}
+      REQUIRE_GISCUS: "1"
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
-      - name: Determine basePath
-        id: basepath
-        run: |
-          REPO_NAME="${GITHUB_REPOSITORY##*/}"
-          echo "basePath=/${REPO_NAME}" >> "$GITHUB_OUTPUT"
-          echo "basePath is /${REPO_NAME}"
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test:unit
+      - run: npm audit --audit-level=low
 
-      - name: Install
-        run: npm install --legacy-peer-deps
-
-      - name: Build
-        env:
-          NEXT_PUBLIC_BASE_PATH: ${{ steps.basepath.outputs.basePath }}
-          NEXT_PUBLIC_SITE_URL: https://${{ github.repository_owner }}.github.io${{ steps.basepath.outputs.basePath }}
+      - name: Build (prebuild + static export)
         run: |
-          node scripts/prebuild.mjs
           npm run build
           touch out/.nojekyll
 
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm test
 
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: out
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Deploy
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

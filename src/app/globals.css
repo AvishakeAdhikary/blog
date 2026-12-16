@@ -1,30 +1,48 @@
+@import '@fontsource-variable/geist-mono';
 @import 'tailwindcss';
 @config '../../tailwind.config.ts';
+@import '../styles/tokens.css';
 
 @import 'katex/dist/katex.min.css' layer(utilities);
 @import '../styles/prose.css' layer(utilities);
 
+/* The blog's palette comes from the design language (src/styles/tokens.css is a copy of
+ * design-language/tokens/tokens.css; never edit it here). Dark is the portfolio's own scheme;
+ * light is derived from the same hue and signal (a recorded divergence: long-form reading). The
+ * --ink-* names are the blog's; they avoid the tokens' own --muted and --accent. */
 :root,
 [data-theme='dark'] {
-  --bg: #0a0a0a;
-  --fg: #ffffff;
-  --muted: #9a9a9a;
-  --accent: #ff2d2d;
-  --accent-hover: #ff5252;
-  --border: #1f1f1f;
-  --code-bg: #111111;
+  --bg: var(--background);
+  --fg: var(--foreground);
+  --ink-muted: var(--muted-foreground);
+  --ink-accent: var(--signal);
+  --ink-accent-hover: var(--signal-soft);
+  --border: oklch(1 0 0 / 0.1);
+  --code-bg: var(--background-elevated);
+  --ink-hud: var(--subtle-foreground);
   color-scheme: dark;
 }
 
 [data-theme='light'] {
-  --bg: #ffffff;
-  --fg: #0a0a0a;
-  --muted: #555555;
-  --accent: #d6172a;
-  --accent-hover: #ff2d2d;
-  --border: #e5e5e5;
-  --code-bg: #f4f4f4;
+  --bg: oklch(0.99 0.002 20);
+  --fg: oklch(0.18 0.01 20);
+  --ink-muted: oklch(0.45 0.014 20);
+  --ink-accent: oklch(0.5 0.19 26);
+  --ink-accent-hover: var(--signal-solid);
+  --border: oklch(0.9 0.006 20);
+  --code-bg: oklch(0.965 0.004 20);
+  --ink-hud: oklch(0.47 0.014 20);
+  --ring: oklch(0.5 0.19 26 / 0.75);
   color-scheme: light;
+}
+
+/* HUD label (same as the portfolio's): Geist Mono, small caps, wide tracking. */
+.hud {
+  font-family: 'Geist Mono Variable', var(--font-mono), ui-monospace, monospace;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--ink-hud);
 }
 
 * {
@@ -46,14 +64,14 @@ body {
 }
 
 ::selection {
-  background: var(--accent);
-  color: #ffffff;
+  background: var(--signal-solid);
+  color: var(--on-signal);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 2px;
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar {
@@ -64,11 +82,11 @@ body {
   background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--border);
-  border-radius: 4px;
+  background: var(--signal-deep);
+  border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--muted);
+  background: var(--ink-muted);
 }
 
 a {
@@ -101,7 +119,7 @@ a {
   top: 0;
   left: 0;
   height: 2px;
-  background: var(--accent);
+  background: var(--ink-accent);
   z-index: 60;
   transition: width 80ms linear;
 }
@@ -113,7 +131,7 @@ a {
   background: var(--bg);
   color: var(--fg);
   padding: 0.5rem 0.75rem;
-  border: 1px solid var(--accent);
+  border: 1px solid var(--ink-accent);
   border-radius: 4px;
   z-index: 100;
 }

@@ -3,15 +3,12 @@ import { dirname, join } from 'node:path';
 import fg from 'fast-glob';
 import matter from 'gray-matter';
 import { Feed } from 'feed';
+import { readSiteConfig } from './read-site-config.mjs';
 
 const root = process.cwd();
 
-async function readJson(p) {
-  return JSON.parse(await readFile(p, 'utf8'));
-}
-
 async function main() {
-  const site = await readJson(join(root, 'content', 'site.json'));
+  const site = readSiteConfig(root);
   const feed = new Feed({
     title: site.title,
     description: site.description,

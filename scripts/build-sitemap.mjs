@@ -1,6 +1,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import fg from 'fast-glob';
+import { readSiteConfig } from './read-site-config.mjs';
 import matter from 'gray-matter';
 
 const root = process.cwd();
@@ -16,7 +17,7 @@ function slugify(input) {
 }
 
 async function main() {
-  const site = JSON.parse(await readFile(join(root, 'content', 'site.json'), 'utf8'));
+  const site = readSiteConfig(root);
   const base = site.siteUrl.replace(/\/$/, '');
   const files = await fg('content/posts/*/index.md', { cwd: root, absolute: true });
   const posts = [];

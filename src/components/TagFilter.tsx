@@ -30,12 +30,12 @@ export function TagFilter({ tags }: { tags: Tag[] }) {
   if (tags.length === 0) return null;
 
   return (
-    <div className="flex flex-wrap items-center gap-2 mb-6">
+    <div className="mb-6 flex flex-wrap items-center gap-2">
       <button
         type="button"
         onClick={() => setTag(null)}
         className={clsx(
-          'border rounded px-2 py-1 text-xs transition-colors',
+          'rounded border px-2 py-1 text-xs transition-colors',
           !current
             ? 'border-accent text-accent'
             : 'border-border hover:border-accent hover:text-accent'
@@ -49,7 +49,7 @@ export function TagFilter({ tags }: { tags: Tag[] }) {
           type="button"
           onClick={() => setTag(t.slug)}
           className={clsx(
-            'border rounded px-2 py-1 text-xs transition-colors',
+            'rounded border px-2 py-1 text-xs transition-colors',
             current === t.slug
               ? 'border-accent text-accent'
               : 'border-border hover:border-accent hover:text-accent'

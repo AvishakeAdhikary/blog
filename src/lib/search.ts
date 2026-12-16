@@ -40,7 +40,8 @@ export function search(query: string, entries: SearchEntry[]): SearchEntry[] {
   const tokens = q.split(/\s+/).filter(Boolean);
   const scored = entries
     .map((e) => {
-      const haystack = `${e.title} ${e.description ?? ''} ${e.tags.join(' ')} ${e.excerpt}`.toLowerCase();
+      const haystack =
+        `${e.title} ${e.description ?? ''} ${e.tags.join(' ')} ${e.excerpt}`.toLowerCase();
       let score = 0;
       for (const t of tokens) {
         if (e.title.toLowerCase().includes(t)) score += 5;

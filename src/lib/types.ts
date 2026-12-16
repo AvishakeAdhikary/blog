@@ -43,9 +43,17 @@ export interface SiteConfig {
   siteUrl: string;
   locale: string;
   twitter?: string;
+  authorHeadline: string | null;
+  authorTagline: string | null;
+  authorSummary: string | null;
+  authorFocus: string[];
   navLinks: { label: string; href: string }[];
   social: {
     github?: string;
+    linkedin?: string;
+    scholar?: string;
+    x?: string;
+    site?: string;
     rss?: string;
     [k: string]: string | undefined;
   };

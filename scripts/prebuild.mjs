@@ -43,7 +43,21 @@ async function copyPostAssets() {
   console.log(`[prebuild] copied assets for ${count} post(s)`);
 }
 
+// Deploys must ship working comments: the deploy workflow sets REQUIRE_GISCUS=1, so the build
+// fails before it starts if Giscus is not configured (Discussions enabled, giscus app installed,
+// GISCUS_CATEGORY_ID repository variable set). Other builds (local, maintenance) render no widget.
+function requireGiscusForDeploy() {
+  if (process.env.REQUIRE_GISCUS !== '1') return;
+  const id = process.env.NEXT_PUBLIC_GISCUS_CATEGORY_ID || '';
+  if (!/^DIC_[A-Za-z0-9_-]+$/.test(id)) {
+    throw new Error(
+      'NEXT_PUBLIC_GISCUS_CATEGORY_ID is missing or malformed (set the GISCUS_CATEGORY_ID repository variable)'
+    );
+  }
+}
+
 async function main() {
+  requireGiscusForDeploy();
   await import('./build-search-index.mjs');
   await import('./build-rss.mjs');
   await import('./build-sitemap.mjs');

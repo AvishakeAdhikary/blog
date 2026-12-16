@@ -1,11 +1,7 @@
 ---
 title: "About"
-updated: "2026-01-01"
+updated: "2026-12-15"
 ---
-
-I'm **Avishake Adhikary** — a machine learning engineer who builds AI from the ground up. Not wrappers around APIs, not fine-tuned adapters. I mean the real thing: architecture design, pretraining runs, custom CUDA kernels, loss functions from first principles.
-
-My primary focus is on three areas: **large language models** (transformer architectures, training dynamics, RLHF, efficient inference), **diffusion models** (score-based generative modeling, latent diffusion, flow matching), and **multimodal systems** (vision-language alignment, cross-attention, contrastive learning). I care about understanding why things work, not just that they work.
 
 ## What you'll find here
 
@@ -20,7 +16,7 @@ I write when I notice something that took me longer to understand than it should
 
 ## About this site
 
-Built from scratch with **Next.js 15** (statically exported), **TypeScript**, **Tailwind CSS**, and **JetBrains Mono** everywhere. Markdown is processed with `unified` / `remark` / `rehype`; syntax highlighting comes from Shiki; math is rendered with KaTeX. There is no CMS. Posts are markdown files in a folder. The build reads them, renders HTML, and ships static files to GitHub Pages.
+Built from scratch with **Next.js 16** (statically exported), **TypeScript**, **Tailwind CSS**, and **JetBrains Mono** everywhere. Markdown is processed with `unified` / `remark` / `rehype`; syntax highlighting comes from Shiki; math is rendered with KaTeX. There is no CMS. Posts are markdown files in a folder. The introduction above comes from my knowledge base, the same source my portfolio uses. The build reads them, renders HTML, and ships static files to GitHub Pages.
 
 Source on [GitHub](https://github.com/avishakeadhikary/blog).
 

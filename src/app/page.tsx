@@ -11,9 +11,9 @@ export default async function HomePage() {
     <Container size="lg">
       <Hero />
       <section className="py-8">
-        <div className="flex items-baseline justify-between mb-4">
+        <div className="mb-4 flex items-baseline justify-between">
           <h2 className="text-xl font-bold">latest posts</h2>
-          <Link href="/posts" className="text-sm text-muted hover:text-accent transition-colors">
+          <Link href="/posts" className="text-muted hover:text-accent text-sm transition-colors">
             all posts -&gt;
           </Link>
         </div>

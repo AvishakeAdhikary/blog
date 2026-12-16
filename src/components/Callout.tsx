@@ -21,11 +21,11 @@ export function Callout({
   return (
     <aside
       className={clsx(
-        'bg-code-bg/40 border border-border my-4 rounded px-4 py-3 text-sm',
+        'bg-code-bg/40 border-border my-4 rounded border px-4 py-3 text-sm',
         toneClass[tone]
       )}
     >
-      {title && <div className="font-bold mb-1">{title}</div>}
+      {title && <div className="mb-1 font-bold">{title}</div>}
       <div>{children}</div>
     </aside>
   );

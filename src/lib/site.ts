@@ -1,7 +1,10 @@
 import siteJson from '../../content/site.json' with { type: 'json' };
+import person from '../../content/knowledge/v1/person.json' with { type: 'json' };
+import { buildSiteConfig } from '../../scripts/site-config.mjs';
 import type { SiteConfig } from './types';
 
-export const siteConfig: SiteConfig = siteJson as SiteConfig;
+/** Editorial settings (content/site.json) + the author from the knowledge base. */
+export const siteConfig: SiteConfig = buildSiteConfig(siteJson, person);
 
 export const basePath: string = process.env.NEXT_PUBLIC_BASE_PATH || '';
 

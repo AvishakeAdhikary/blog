@@ -29,10 +29,10 @@ export function Search() {
         type="button"
         onClick={() => setOpen(true)}
         aria-label="search posts"
-        className="border border-border hover:border-accent text-muted hover:text-accent rounded px-2 py-1 text-xs transition-colors inline-flex items-center gap-2"
+        className="border-border hover:border-accent text-muted hover:text-accent inline-flex items-center gap-2 rounded border px-2 py-1 text-xs transition-colors"
       >
         <span>search</span>
-        <span className="hidden sm:inline text-[10px] border border-border rounded px-1">
+        <span className="border-border hidden rounded border px-1 text-[10px] sm:inline">
           {isMac ? '⌘K' : 'Ctrl+K'}
         </span>
       </button>

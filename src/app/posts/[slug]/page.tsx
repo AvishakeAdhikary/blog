@@ -6,8 +6,6 @@ import { TTSControls } from '@/components/TTSControls';
 import { TableOfContents } from '@/components/TableOfContents';
 import { ReadingProgress } from '@/components/ReadingProgress';
 import { ShareButtons } from '@/components/ShareButtons';
-import { LikeButton } from '@/components/LikeButton';
-import { ViewCounter } from '@/components/ViewCounter';
 import { Comments } from '@/components/Comments';
 import { PrevNext } from '@/components/PrevNext';
 import { TagBadge } from '@/components/TagBadge';
@@ -16,6 +14,7 @@ import { getAllPostSlugs, getPostBySlug, getPrevNext } from '@/lib/posts';
 import { buildPostMetadata, postJsonLd } from '@/lib/seo';
 import { siteConfig } from '@/lib/site';
 import { formatDate } from '@/lib/date';
+import { giscusEnabled } from '@/lib/env';
 
 export async function generateStaticParams() {
   const slugs = await getAllPostSlugs();
@@ -54,12 +53,10 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
               {post.frontmatter.description && (
                 <p className="text-muted mt-3">{post.frontmatter.description}</p>
               )}
-              <div className="text-muted mt-4 flex flex-wrap items-center gap-3 text-xs">
+              <div className="hud mt-4 flex flex-wrap items-center gap-3">
                 <time dateTime={post.frontmatter.date}>{formatDate(post.frontmatter.date)}</time>
                 <span>•</span>
                 <span>{post.readingTime.text}</span>
-                <span>•</span>
-                <ViewCounter slug={slug} />
               </div>
               {post.frontmatter.tags && post.frontmatter.tags.length > 0 && (
                 <div className="mt-3 flex flex-wrap gap-1">
@@ -71,15 +68,16 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             </header>
             <MarkdownContent html={post.html} />
             <TTSControls />
-            <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
-              <LikeButton slug={slug} />
+            <div className="mt-10 flex flex-wrap items-center justify-end gap-4">
               <ShareButtons title={post.frontmatter.title} url={url} />
             </div>
             <PrevNext prev={prev} next={next} />
-            <section className="mt-10">
-              <h2 className="mb-4 text-lg font-bold">comments</h2>
-              <Comments slug={slug} />
-            </section>
+            {giscusEnabled() && (
+              <section className="mt-10">
+                <h2 className="mb-4 text-lg font-bold">comments</h2>
+                <Comments slug={slug} />
+              </section>
+            )}
           </article>
           <aside className="hidden lg:block">
             <div className="sticky top-20 space-y-6">
