@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { withoutGiscusNoise } from "./giscus.mjs";
 import { checkSocialCard } from "./og.mjs";
 import { exportedRoutes } from "./routes.mjs";
 
@@ -24,7 +25,7 @@ for (const route of exportedRoutes("../out")) {
       await page.waitForTimeout(600);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       expect(overflow, "horizontal overflow").toBeLessThanOrEqual(1);
-      expect(problems).toEqual([]);
+      expect(await withoutGiscusNoise(page, problems)).toEqual([]);
     });
   }
 }

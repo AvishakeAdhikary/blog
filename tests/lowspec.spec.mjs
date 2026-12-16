@@ -1,4 +1,5 @@
 import { test } from "@playwright/test";
+import { GISCUS_NOISE } from "./giscus.mjs";
 import { assertBudget, measure, prepare } from "./lowspec.mjs";
 
 // CPU 4x slower, software GL, laptop viewport. Budgets: Core Web Vitals "good" for
@@ -13,7 +14,7 @@ const BUDGETS = { "/posts/transformer-architecture/": DIAGRAM_PAGE };
 for (const route of ["/", "/posts/", "/posts/transformer-architecture/"]) {
   test(`${route} stays inside the low-spec budget`, async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 768 });
-    const probe = await prepare(page, { cpu: 4 });
+    const probe = await prepare(page, { cpu: 4, ignoreConsole: GISCUS_NOISE });
     await page.goto(`.${route}`, { waitUntil: "load" });
     const loaded = await page.evaluate(() => performance.now());
     await page.waitForTimeout(800);

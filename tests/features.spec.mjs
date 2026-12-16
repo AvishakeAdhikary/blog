@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { withoutGiscusNoise } from "./giscus.mjs";
 
 test("a Mermaid diagram renders once it is scrolled near the viewport", async ({ page }) => {
   const problems = [];
@@ -11,7 +12,7 @@ test("a Mermaid diagram renders once it is scrolled near the viewport", async ({
   await diagram.scrollIntoViewIfNeeded();
   // Mermaid is a large lazy chunk; Firefox under parallel load can need more than the default 5 s.
   await expect(diagram.locator(".mermaid-canvas svg")).toBeVisible({ timeout: 20_000 });
-  expect(problems).toEqual([]);
+  expect(await withoutGiscusNoise(page, problems)).toEqual([]);
 });
 
 test("math renders without deprecated MathML attributes", async ({ page }) => {
