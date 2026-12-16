@@ -9,7 +9,7 @@
     "start": "node tests/serve.mjs out 3000 /blog/",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "tsc --noEmit",
-    "test:unit": "node --test tests/unit/",
+    "test:unit": "node --test \"tests/unit/*.test.ts\"",
     "format": "prettier --write .",
     "clean": "rimraf .next out public/feed.xml public/sitemap.xml public/search-index.json",
     "test": "playwright test --config tests/playwright.config.mjs",
