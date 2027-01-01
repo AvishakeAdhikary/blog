@@ -16,7 +16,7 @@
     "knowledge": "node scripts/sync-knowledge.mjs --out content/knowledge v1/person.json v1/llms/person.md"
   },
   "dependencies": {
-    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^6.0.1",
     "@giscus/react": "^3.1.0",
     "clsx": "^2.1.1",
     "date-fns": "^4.4.0",
